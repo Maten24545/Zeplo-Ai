@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="Zeplo AI automates Order-to-Cash, Accounts Receivable, Accounts Payable, Stores Receiving and Field Sales. Any format. Any ERP. Built for East Africa."/>
+<title>Zeplo AI — Intelligent Finance Automation for East Africa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ===== CSS VARIABLES ===== */
+:root{
+  --bg:#07080D;--surface:#0F1120;--surface2:#161929;--surface3:#1E2236;
+  --cyan:#00E5CC;--cyan-dim:#00B8A4;--cyan-bg:rgba(0,229,204,.08);--cyan-glow:rgba(0,229,204,.15);
+  --coral:#FF6B35;--coral-dim:#E05520;--coral-bg:rgba(255,107,53,.08);
+  --emerald:#0EBF8A;--emerald-bg:rgba(14,191,138,.08);
+  --violet:#9B72FF;--violet-bg:rgba(155,114,255,.08);
+  --amber:#F5A623;--amber-bg:rgba(245,166,35,.08);
+  --white:#ECEEF5;--muted:#6B7A99;--dimmer:#3A4158;
+  --border:rgba(255,255,255,.06);--border2:rgba(255,255,255,.10);
+  --fd:'Plus Jakarta Sans',sans-serif;--fb:'Inter',sans-serif;
+  --max:1180px;--r:16px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);font-size:19px;line-height:1.75;background:var(--bg);color:var(--white);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 36px}
+</style>
+</head>
+<style>
+/* ===== TYPOGRAPHY ===== */
+.ey{font-family:var(--fb);font-size:.8125rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;display:inline-flex;align-items:center;gap:9px;margin-bottom:24px}
+.pulse{width:7px;height:7px;border-radius:50%;animation:p 2.4s ease-in-out infinite}
+@keyframes p{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.75)}}
+.disp{font-family:var(--fd);font-weight:800;letter-spacing:-.04em;line-height:1.0}
+.disp.xl{font-size:clamp(3.25rem,7vw,5.75rem)}
+.disp.lg{font-size:clamp(2.25rem,4.5vw,3.75rem)}
+.disp.md{font-size:clamp(1.6rem,3vw,2.375rem)}
+.lead{font-size:1.2rem;line-height:1.7;color:var(--muted)}
+.body{font-size:1.0625rem;line-height:1.75;color:var(--muted)}
+
+/* ===== BUTTONS ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--fb);font-weight:600;font-size:1.0625rem;padding:15px 30px;border-radius:var(--r);border:none;cursor:pointer;transition:all .25s;text-decoration:none;position:relative;overflow:hidden}
+.btn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,0);transition:background .2s}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.btn:hover::after{background:rgba(255,255,255,.04)}
+.btn-c{background:var(--cyan);color:#07080D;box-shadow:0 0 30px rgba(0,229,204,.25)}
+.btn-c:hover{background:var(--cyan-dim);color:#07080D;box-shadow:0 0 40px rgba(0,229,204,.4)}
+.btn-o{background:transparent;color:var(--white);border:1.5px solid var(--border2)}
+.btn-o:hover{border-color:var(--cyan);background:var(--cyan-bg);color:var(--white)}
+.btn-r{background:var(--coral);color:#fff;box-shadow:0 0 30px rgba(255,107,53,.2)}
+.btn-r:hover{background:var(--coral-dim);color:#fff}
+</style>
+<style>
+/* ===== HEADER / NAV ===== */
+header{position:fixed;top:0;left:0;right:0;z-index:300;height:70px;display:flex;align-items:center;padding:0 40px;background:rgba(7,8,13,.85);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid var(--border);transition:background .3s}
+header.scrolled{background:rgba(7,8,13,.97)}
+.nl{font-family:var(--fd);font-weight:800;font-size:1.375rem;letter-spacing:-.03em;color:var(--white);display:flex;align-items:center;gap:10px}
+.nl:hover{text-decoration:none;color:var(--white)}
+.lm{width:38px;height:38px;background:var(--cyan);border-radius:10px;display:flex;align-items:center;justify-content:center;transition:box-shadow .2s}
+.nl:hover .lm{box-shadow:0 0 20px rgba(0,229,204,.5)}
+.lm svg{width:22px;height:22px}
+.nlinks{display:flex;gap:32px;list-style:none;margin:0 auto 0 48px}
+.nlinks a{font-size:1rem;font-weight:500;color:var(--muted);transition:color .2s;position:relative;padding-bottom:2px}
+.nlinks a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:var(--cyan);transition:width .2s}
+.nlinks a:hover{color:var(--white);text-decoration:none}
+.nlinks a:hover::after{width:100%}
+.ncta{background:var(--cyan);color:var(--bg)!important;padding:11px 24px;border-radius:12px;font-weight:700;font-size:.9375rem;margin-left:auto;white-space:nowrap;transition:background .2s,transform .15s,box-shadow .2s;box-shadow:0 0 20px rgba(0,229,204,.2)}
+.ncta:hover{background:var(--cyan-dim)!important;transform:translateY(-1px);text-decoration:none;box-shadow:0 0 30px rgba(0,229,204,.4)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none}
+.hamburger span{display:block;width:24px;height:2px;background:var(--white);border-radius:2px;transition:all .3s}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.mobile-menu{display:none;position:fixed;top:70px;left:0;right:0;background:rgba(7,8,13,.98);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);padding:24px 40px;flex-direction:column;gap:4px;z-index:299}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-size:1.1rem;font-weight:500;color:var(--muted);padding:12px 0;border-bottom:1px solid var(--border);transition:color .2s}
+.mobile-menu a:hover{color:var(--white);text-decoration:none}
+.mobile-menu a:last-child{border-bottom:none}
+.mobile-menu .m-cta{color:var(--cyan)!important;font-weight:700}
+</style>
+<style>
+/* ===== HERO ===== */
+#hero{min-height:100vh;padding-top:70px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.hglow{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 10% 50%,rgba(0,229,204,.07) 0%,transparent 55%),radial-gradient(ellipse 40% 50% at 90% 20%,rgba(255,107,53,.05) 0%,transparent 55%);pointer-events:none}
+.hdots{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.055) 1px,transparent 1px);background-size:36px 36px;mask-image:radial-gradient(ellipse 85% 75% at 50% 45%,black 20%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 45%,black 20%,transparent 100%)}
+.hc{position:relative;z-index:1;width:100%;max-width:var(--max);margin:0 auto;padding:80px 36px;display:grid;grid-template-columns:1fr 460px;gap:72px;align-items:center}
+.htag{display:inline-flex;align-items:center;gap:10px;background:var(--surface2);border:1px solid var(--border2);border-radius:999px;padding:8px 18px;font-size:.8125rem;font-weight:600;margin-bottom:32px;letter-spacing:.04em}
+h1.hh{margin-bottom:28px}
+h1.hh .la{color:var(--white)}
+h1.hh .lb{color:var(--cyan)}
+h1.hh .lc{-webkit-text-stroke:1.5px rgba(236,238,245,.3);color:transparent}
+.hdesc{max-width:520px;margin-bottom:40px}
+.hacts{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:56px}
+.hpills{display:flex;flex-wrap:wrap;gap:10px}
+.hpill{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;font-size:.875rem;font-weight:500;border:1px solid var(--border2);background:var(--surface);transition:border-color .2s,transform .15s}
+.hpill:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.2)}
+
+/* ===== TICKER PANEL ===== */
+.tkpanel{background:var(--surface);border:1px solid var(--border2);border-radius:20px;overflow:hidden;height:440px;display:flex;flex-direction:column;box-shadow:0 0 60px rgba(0,229,204,.06)}
+.tkhead{padding:18px 24px;background:var(--surface2);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;font-size:.875rem;font-weight:600;color:var(--muted)}
+.tklive{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:p 1.8s infinite}
+.tkscroll{flex:1;overflow:hidden;position:relative;mask-image:linear-gradient(to bottom,transparent 0%,black 8%,black 92%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,black 8%,black 92%,transparent 100%)}
+.tkinner{display:flex;flex-direction:column;gap:0;animation:tu 32s linear infinite}
+@keyframes tu{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.tkrow{padding:15px 22px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:4px;transition:background .15s}
+.tkrow:hover{background:var(--surface2)}
+.tkev{font-size:.9375rem;font-weight:600;color:var(--white);display:flex;align-items:center;gap:10px}
+.tkev .d{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.tkmeta{font-size:.8125rem;color:var(--muted);display:flex;gap:14px;align-items:center}
+.tktag{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:5px}
+</style>
+<style>
+/* ===== STATS ===== */
+#stats-s{padding:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--surface)}
+.scells{display:grid;grid-template-columns:repeat(5,1fr)}
+.sc{padding:56px 28px;border-right:1px solid var(--border);text-align:center;transition:background .2s}
+.sc:hover{background:var(--surface2)}
+.sc:last-child{border-right:none}
+.scn{font-family:var(--fd);font-weight:800;font-size:clamp(2.25rem,4vw,3.5rem);letter-spacing:-.06em;line-height:1;margin-bottom:10px;background:linear-gradient(135deg,var(--white) 0%,var(--cyan) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.scl{font-size:.9375rem;color:var(--muted);line-height:1.5}
+
+/* ===== PILLARS / PLATFORM SECTIONS ===== */
+.pi-sec{padding:96px 0;border-top:1px solid var(--border);position:relative;overflow:hidden}
+.pi-bg{font-family:var(--fd);font-weight:800;font-size:clamp(6rem,12vw,10rem);letter-spacing:-.06em;line-height:.9;opacity:.04;position:absolute;top:32px;right:-16px;pointer-events:none;user-select:none}
+.pi-inner{max-width:var(--max);margin:0 auto;padding:0 36px;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.pi-inner.rev{direction:rtl}
+.pi-inner.rev>*{direction:ltr}
+.pi-num{font-family:var(--fd);font-weight:800;font-size:.875rem;letter-spacing:.08em;margin-bottom:14px;opacity:.45}
+.pi-title{margin-bottom:18px}
+.pi-desc{margin-bottom:36px}
+.flows{display:flex;flex-direction:column;gap:10px}
+.flow{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:14px;padding:13px 18px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;transition:border-color .2s,background .2s,transform .2s}
+.flow:hover{background:var(--surface3);transform:translateX(4px)}
+.fi{font-size:1.25rem}
+.fl{font-size:.9375rem;font-weight:500}
+.fr{font-size:.875rem;font-weight:700;padding:5px 12px;border-radius:8px;white-space:nowrap}
+.pr{display:flex;flex-direction:column;gap:20px}
+.psc{border-radius:var(--r);padding:28px;border:1px solid var(--border);background:var(--surface);transition:border-color .2s}
+.psc:hover{border-color:var(--cyan)}
+.psn{font-family:var(--fd);font-weight:800;font-size:3.25rem;letter-spacing:-.06em;line-height:1;margin-bottom:6px}
+.psl{font-size:1rem;color:var(--muted);line-height:1.5}
+.pclist{display:flex;flex-direction:column;gap:13px}
+.pc{display:flex;align-items:flex-start;gap:13px;font-size:1rem;line-height:1.6;color:var(--muted)}
+.pci{width:23px;height:23px;border-radius:7px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;margin-top:2px}
+</style>
+<style>
+/* ===== FORMATS ===== */
+#formats{padding:130px 0}
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:60px}
+.fc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:30px 26px;transition:border-color .3s,transform .3s,box-shadow .3s;cursor:default}
+.fc:hover{border-color:var(--cyan);transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,229,204,.08)}
+.fi2{font-size:2.25rem;margin-bottom:16px;display:block;transition:transform .3s}
+.fc:hover .fi2{transform:scale(1.1)}
+.fn{font-family:var(--fd);font-weight:700;font-size:1.125rem;letter-spacing:-.02em;margin-bottom:9px}
+.fd{font-size:.9375rem;color:var(--muted);line-height:1.6}
+
+/* ===== ERP INTEGRATIONS ===== */
+#erps{padding:96px 0;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.echips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:52px 0 24px}
+.ech{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--border2);border-radius:14px;padding:15px 22px;font-size:1rem;font-weight:500;transition:border-color .2s,background .2s,transform .2s}
+.ech:hover{border-color:var(--cyan);background:var(--cyan-bg);transform:translateY(-2px)}
+.eico{font-size:1.5rem}
+.elive{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan);padding:3px 8px;border-radius:6px;background:var(--cyan-bg);margin-left:4px}
+.enote{text-align:center;font-size:.9375rem;color:var(--muted)}
+
+/* ===== CHANNELS ===== */
+#channels{padding:130px 0}
+.chg{display:grid;grid-template-columns:1.1fr 1fr;gap:72px;align-items:center}
+.chcards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px;display:flex;align-items:center;gap:14px;transition:border-color .2s,transform .2s}
+.chcard:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.chico{width:44px;height:44px;border-radius:11px;flex-shrink:0;font-size:1.375rem;display:flex;align-items:center;justify-content:center}
+.chn{font-size:.9375rem;font-weight:500;line-height:1.4}
+
+/* ===== COMPARE ===== */
+#compare{padding:130px 0;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.cmg{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:60px}
+.cmc{border-radius:var(--r);overflow:hidden;border:1px solid var(--border)}
+.cmh{padding:20px 30px;font-size:.8125rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.cmc.b4 .cmh{background:rgba(255,255,255,.03);color:var(--muted)}
+.cmc.af .cmh{background:var(--cyan-bg);color:var(--cyan)}
+.cmi{display:flex;gap:14px;padding:18px 30px;border-top:1px solid var(--border);background:var(--bg);font-size:.9375rem;line-height:1.65;color:var(--muted);transition:background .2s}
+.cmi:hover{background:var(--surface)}
+.cmii{flex-shrink:0;font-size:1.1rem;margin-top:2px}
+</style>
+<style>
+/* ===== COMPLIANCE ===== */
+#compliance{padding:130px 0}
+.compg{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.compbr{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.compb{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:10px 16px;font-size:.9375rem;font-weight:500;transition:border-color .2s}
+.compb:hover{border-color:var(--cyan)}
+.compitems{display:flex;flex-direction:column;gap:28px}
+.compitem{display:flex;gap:18px;align-items:flex-start}
+.compico{width:46px;height:46px;border-radius:12px;flex-shrink:0;background:var(--cyan-bg);border:1px solid rgba(0,229,204,.2);display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin-top:3px}
+.compititle{font-size:1.0625rem;font-weight:600;letter-spacing:-.02em;margin-bottom:5px}
+.compibody{font-size:.9375rem;color:var(--muted);line-height:1.7}
+
+/* ===== PROOF / TESTIMONIALS ===== */
+#proof{padding:96px 0;background:var(--surface);border-top:1px solid var(--border)}
+.prg{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:60px}
+.prc{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:38px;transition:border-color .3s,transform .3s}
+.prc:hover{border-color:rgba(245,166,35,.4);transform:translateY(-4px)}
+.prstars{color:var(--amber);font-size:1.125rem;letter-spacing:4px;margin-bottom:20px}
+.prq{font-size:1.0625rem;line-height:1.75;color:var(--white);margin-bottom:28px;font-style:italic}
+.prby{display:flex;align-items:center;gap:14px}
+.prav{width:46px;height:46px;border-radius:50%;background:var(--surface3);border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0}
+.prn{font-size:.9375rem;font-weight:600}
+.prco{font-size:.875rem;color:var(--muted)}
+
+/* ===== HOW IT WORKS ===== */
+#how{padding:130px 0}
+.how-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:64px}
+.how-steps::after{content:'';position:absolute;top:36px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--border2) 20%,var(--border2) 80%,transparent);z-index:0}
+.hstep{position:relative;z-index:1;text-align:center;padding:0 24px}
+.hstep-num{width:72px;height:72px;border-radius:50%;background:var(--surface);border:1px solid var(--border2);margin:0 auto 24px;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:800;font-size:1.25rem;color:var(--cyan);position:relative;transition:border-color .3s,box-shadow .3s}
+.hstep:hover .hstep-num{border-color:var(--cyan);box-shadow:0 0 30px rgba(0,229,204,.25)}
+.hstep-num::before{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--cyan-glow);opacity:0;transition:opacity .3s}
+.hstep:hover .hstep-num::before{opacity:1}
+.hstep-ico{font-size:1.75rem;margin-bottom:16px}
+.hstep-t{font-family:var(--fd);font-weight:700;font-size:1.0625rem;margin-bottom:10px}
+.hstep-d{font-size:.9375rem;color:var(--muted);line-height:1.6}
+</style>
+<style>
+/* ===== PRICING ===== */
+#pricing{padding:130px 0;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:64px}
+.plan{border-radius:var(--r);border:1px solid var(--border);background:var(--bg);padding:40px 36px;transition:transform .3s,border-color .3s,box-shadow .3s;position:relative;overflow:hidden}
+.plan:hover{transform:translateY(-6px);border-color:var(--border2)}
+.plan.featured{border-color:var(--cyan);background:var(--surface2);box-shadow:0 0 60px rgba(0,229,204,.1)}
+.plan-badge{position:absolute;top:20px;right:20px;background:var(--cyan);color:var(--bg);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:999px}
+.plan-name{font-family:var(--fd);font-weight:800;font-size:1.375rem;letter-spacing:-.03em;margin-bottom:8px}
+.plan-desc{font-size:.9375rem;color:var(--muted);margin-bottom:32px;line-height:1.6}
+.plan-price{font-family:var(--fd);font-weight:800;font-size:3rem;letter-spacing:-.06em;line-height:1;margin-bottom:4px}
+.plan-price span{font-size:1.125rem;font-weight:500;color:var(--muted);letter-spacing:0}
+.plan-period{font-size:.875rem;color:var(--dimmer);margin-bottom:36px}
+.plan-features{display:flex;flex-direction:column;gap:13px;margin-bottom:36px}
+.pf{display:flex;align-items:flex-start;gap:11px;font-size:.9375rem;color:var(--muted)}
+.pf-check{color:var(--cyan);flex-shrink:0;font-size:1rem;margin-top:2px}
+.pf-x{color:var(--dimmer);flex-shrink:0;font-size:1rem;margin-top:2px}
+
+/* ===== CONTACT / DEMO FORM ===== */
+#contact{padding:130px 0}
+.contact-g{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.contact-info h2{margin-bottom:20px}
+.contact-info p{color:var(--muted);font-size:1.0625rem;line-height:1.7;margin-bottom:36px}
+.contact-points{display:flex;flex-direction:column;gap:20px}
+.cpoint{display:flex;gap:16px;align-items:flex-start}
+.cpoint-ico{width:42px;height:42px;border-radius:10px;background:var(--cyan-bg);border:1px solid rgba(0,229,204,.2);display:flex;align-items:center;justify-content:center;font-size:1.125rem;flex-shrink:0;margin-top:2px}
+.cpoint-t{font-weight:600;font-size:1rem;margin-bottom:3px}
+.cpoint-d{font-size:.9375rem;color:var(--muted)}
+.form-card{background:var(--surface);border:1px solid var(--border2);border-radius:20px;padding:48px 40px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.form-group label{font-size:.875rem;font-weight:600;color:var(--white);letter-spacing:.02em}
+.form-group input,
+.form-group select,
+.form-group textarea{background:var(--surface2);border:1px solid var(--border2);border-radius:10px;padding:14px 18px;font-size:.9375rem;font-family:var(--fb);color:var(--white);outline:none;transition:border-color .2s,box-shadow .2s;width:100%}
+.form-group input::placeholder,
+.form-group textarea::placeholder{color:var(--dimmer)}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,204,.12)}
+.form-group select option{background:var(--surface2);color:var(--white)}
+.form-group textarea{resize:vertical;min-height:110px}
+.form-submit{width:100%;padding:16px;font-size:1rem;font-weight:700;border-radius:12px;border:none;background:var(--cyan);color:var(--bg);cursor:pointer;transition:background .2s,transform .15s,box-shadow .2s;box-shadow:0 0 30px rgba(0,229,204,.2)}
+.form-submit:hover{background:var(--cyan-dim);transform:translateY(-2px);box-shadow:0 0 40px rgba(0,229,204,.35)}
+.form-submit:active{transform:translateY(0)}
+.form-note{text-align:center;font-size:.8125rem;color:var(--dimmer);margin-top:14px}
+.form-success{display:none;text-align:center;padding:48px 24px}
+.form-success .s-ico{font-size:3rem;margin-bottom:16px}
+.form-success h3{font-family:var(--fd);font-weight:800;font-size:1.5rem;margin-bottom:10px}
+.form-success p{color:var(--muted);font-size:1rem}
+</style>
+<style>
+/* ===== CTA SECTION ===== */
+#cta{padding:160px 0;text-align:center;position:relative;overflow:hidden}
+.ctaau{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:900px;height:600px;background:radial-gradient(ellipse 55% 50% at 40% 50%,rgba(0,229,204,.09) 0%,transparent 60%),radial-gradient(ellipse 45% 50% at 70% 50%,rgba(255,107,53,.07) 0%,transparent 60%);pointer-events:none}
+.ctaz{position:relative;z-index:1}
+.ctah{font-family:var(--fd);font-weight:800;font-size:clamp(2.5rem,5.5vw,4.75rem);letter-spacing:-.045em;line-height:1.0;max-width:820px;margin:0 auto 22px}
+.ctasub{font-size:1.2rem;color:var(--muted);max-width:480px;margin:0 auto 44px;line-height:1.7}
+.ctaacts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.ctafine{font-size:.9375rem;color:var(--dimmer)}
+
+/* ===== FOOTER ===== */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:72px 0 36px}
+.footg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:52px;margin-bottom:56px}
+.footb p{font-size:.9375rem;color:var(--muted);line-height:1.7;max-width:280px;margin-top:12px}
+.footcol h5{font-size:.8125rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dimmer);margin-bottom:18px}
+.footcol ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+.footcol a{font-size:.9375rem;color:var(--muted);transition:color .2s}
+.footcol a:hover{color:var(--white);text-decoration:none}
+.footbot{display:flex;align-items:center;justify-content:space-between;padding-top:28px;border-top:1px solid var(--border);font-size:.875rem;color:var(--dimmer);flex-wrap:wrap;gap:12px}
+.foot-socials{display:flex;gap:12px}
+.fsoc{width:36px;height:36px;border-radius:9px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1rem;transition:border-color .2s,background .2s;text-decoration:none}
+.fsoc:hover{border-color:var(--cyan);background:var(--cyan-bg)}
+
+/* ===== SCROLL REVEAL ===== */
+.rev{opacity:0;transform:translateY(30px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
+.rev.vis{opacity:1;transform:translateY(0)}
+.rev-d1{transition-delay:.1s}
+.rev-d2{transition-delay:.2s}
+.rev-d3{transition-delay:.3s}
+.rev-d4{transition-delay:.4s}
+
+/* ===== TOAST ===== */
+.toast{position:fixed;bottom:32px;right:32px;background:var(--surface3);border:1px solid var(--cyan);border-radius:14px;padding:16px 24px;font-size:.9375rem;font-weight:500;z-index:999;transform:translateY(80px);opacity:0;transition:all .35s cubic-bezier(.16,1,.3,1);display:flex;align-items:center;gap:10px;max-width:340px}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-ico{font-size:1.25rem}
+
+/* ===== SECTION DIVIDER ===== */
+.sec-center{text-align:center;max-width:680px;margin:0 auto}
+</style>
+<style>
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .hc{grid-template-columns:1fr}
+  .tkpanel{display:none}
+  .pi-inner,.pi-inner.rev{grid-template-columns:1fr;direction:ltr}
+  .pr{display:none}
+  .fg{grid-template-columns:1fr 1fr}
+  .chg{grid-template-columns:1fr;gap:48px}
+  .compg{grid-template-columns:1fr;gap:52px}
+  .cmg{grid-template-columns:1fr}
+  .prg{grid-template-columns:1fr}
+  .footg{grid-template-columns:1fr 1fr}
+  .scells{grid-template-columns:repeat(3,1fr)}
+  .pricing-grid{grid-template-columns:1fr}
+  .contact-g{grid-template-columns:1fr;gap:52px}
+  .how-steps{grid-template-columns:1fr 1fr;gap:48px}
+  .how-steps::after{display:none}
+}
+@media(max-width:768px){
+  .form-row{grid-template-columns:1fr}
+  .form-card{padding:36px 28px}
+  .plan{padding:32px 28px}
+}
+@media(max-width:680px){
+  body{font-size:17px}
+  .nlinks{display:none}
+  .hamburger{display:flex}
+  .fg{grid-template-columns:1fr}
+  .chcards{grid-template-columns:1fr}
+  .scells{grid-template-columns:1fr 1fr}
+  .footg{grid-template-columns:1fr}
+  .echips{flex-direction:column;align-items:center}
+  .pi-bg{display:none}
+  .how-steps{grid-template-columns:1fr}
+  header{padding:0 20px}
+  .hc{padding:60px 20px}
+  .wrap{padding:0 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .tkinner{animation:none}
+}
+</style>
+
+<!-- ===== HEADER ===== -->
+<header id="site-header">
+  <a href="/" class="nl" aria-label="Zeplo AI Home">
+    <div class="lm">
+      <svg viewBox="0 0 22 22" fill="none" aria-hidden="true">
+        <path d="M11 2L20 7V15L11 20L2 15V7Z" stroke="#07080D" stroke-width="1.8" fill="none"/>
+        <path d="M7.5 11l3 3 5-5" stroke="#07080D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    Zeplo AI
+  </a>
+  <ul class="nlinks" role="navigation" aria-label="Main navigation">
+    <li><a href="#pillars">Platform</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#formats">Formats</a></li>
+    <li><a href="#erps">Integrations</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#compliance">Compliance</a></li>
+    <li><a href="#proof">Customers</a></li>
+  </ul>
+  <a href="#contact" class="ncta">Book a demo</a>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- Mobile menu -->
+<nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+  <a href="#pillars">Platform</a>
+  <a href="#how">How it works</a>
+  <a href="#formats">Formats</a>
+  <a href="#erps">Integrations</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#compliance">Compliance</a>
+  <a href="#proof">Customers</a>
+  <a href="#contact" class="m-cta">Book a demo →</a>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hglow" aria-hidden="true"></div>
+  <div class="hdots" aria-hidden="true"></div>
+  <div class="hc">
+    <div>
+      <div class="htag rev">
+        <span style="color:var(--cyan)">●</span>&nbsp;Finance automation &middot; Built for East Africa
+      </div>
+      <h1 class="disp xl hh rev rev-d1">
+        <span class="la">Every document.</span><br/>
+        <span class="lb">Every transaction.</span><br/>
+        <span class="lc">Automated.</span>
+      </h1>
+      <p class="lead hdesc rev rev-d2">Zeplo AI reads purchase orders, supplier invoices, GRNs, delivery notes, remittances and market returns arriving from email, WhatsApp, photos or PDFs &mdash; and posts them to your ERP in under 30 seconds. Order-to-Cash, Accounts Receivable, Accounts Payable, Stores Receiving and Field Sales. One platform.</p>
+      <div class="hacts rev rev-d3">
+        <a href="#contact" class="btn btn-c">Book a 15-min demo &nbsp;→</a>
+        <a href="#pillars" class="btn btn-o">Explore the platform</a>
+      </div>
+      <div class="hpills rev rev-d4">
+        <div class="hpill" style="color:var(--cyan)"><span>⚡</span>Orders in ERP in &lt;30s</div>
+        <div class="hpill" style="color:var(--emerald)"><span>💳</span>M-PESA auto-matched</div>
+        <div class="hpill" style="color:var(--violet)"><span>📥</span>Supplier invoices posted</div>
+        <div class="hpill" style="color:var(--amber)"><span>📦</span>Dock-to-ERP in 60s</div>
+        <div class="hpill" style="color:var(--coral)"><span>📱</span>Salesforce field app</div>
+      </div>
+    </div>
+
+    <!-- Live ticker panel -->
+    <div class="tkpanel" role="complementary" aria-label="Live document processing feed">
+      <div class="tkhead">
+        <div class="tklive" aria-hidden="true"></div>
+        Live document feed
+        <span style="margin-left:auto;font-size:.8125rem;color:var(--cyan)">Processing now</span>
+      </div>
+      <div class="tkscroll">
+        <div class="tkinner" id="ticker">
+          <!-- Rows duplicated for seamless loop -->
+          <div class="tkrow"><div class="tkev"><div class="d" style="background:var(--cyan)"></div>Sales Order created &rarr; SO-4821</div><div class="tkmeta"><span>Naivas Buruburu &middot; PO-9934</span><span class="tktag" style="background:var(--cyan-bg);color:var(--cyan)">Order to Cash</span></div></div>
+          <div class="tkrow"><div class="tkev"><div class="d" style="background:var(--emerald)"></div>M-PESA matched &rarr; INV-3310 allocated</div><div class="tkmeta"><span>Quickmart Karen &middot; KES 84,500</span><span class="tktag" style="background:var(--emerald-bg);color:var(--emerald)">Accounts Receivable</span></div></div>
+          <div class="tkrow"><div class="tkev"><div class="d" style="background:var(--violet)"></div>Supplier invoice posted &rarr; AP-2291</div><div class="tkmeta"><span>Bidco Africa &middot; INV-B-5521</span><span class="tktag" style="background:var(--violet-bg);color:var(--violet)">Accounts Payable</span></div></div>
+          <div class="tkrow"><div class="tkev"><div class="d" style="background:var(--amber)"></div>GRN matched &rarr; invoice auto-created</div><div class="tkmeta"><span>Carrefour Junction &middot; DN-7741</span><span class="tktag" style="background:var(--amber-bg);color:var(--amber)">Stores Receiving</span></div></div>
+          <div class="tkrow"><div class="tkev"><div class="d" style="background:var(--coral)"></div>Field order confirmed &rarr; SO-4822</div><div class="tkmeta"><span>Westlands outlet &middot; J. Njore</span><span class="tktag" style="background:var(--coral-bg);color:var(--coral)">Field Sales</span></div></div>
+          <div class="tkrow"><div class="tkev"><div class="d" style="background:var(--cyan)"></div>PO received via WhatsApp &rarr; SO-4823</div><div class="tkmeta"><span>Tuskys Thika Rd &middot; PO-0041</span><span class="tktag" style="background:var(--cyan-bg);color:var(--cyan)">Order to Cash</span></div></div>
+          <div class="tkrow"><div class="tkev"><div class="d" style="background:var(--violet)"></div>Credit note matched &rarr; AP-2292</div><div class="tkmeta"><span>Unilever Kenya &middot; CN-112</span><span class="tktag" style="background:var(--violet-bg);color:var(--violet)">Accounts Payable</span></div></div>
+          <div class="tkrow"><div class="tkev"><div class="d" style="background:var(--emerald)"></div>Remittance advice parsed &rarr; 3 invoices cleared</div><div class="tkmeta"><span>Uchumi Ngong &middot; KES 210,000</span><span class="tktag" style="background:var(--emerald-bg);color:var(--emerald)">Accounts Receivable</span></div></div>
+          <!-- Duplicate for infinite scroll -->
+          <div class="tkrow"><div class="tkev"><div class="d" style="background:var(--cyan)"></div>Sales Order created &rarr; SO-4821</div><div class="tkmeta"><span>Naivas Buruburu &middot; PO-9934</span><span class="tktag" style="background:var(--cyan-bg);color:var(--cyan)">Order to Cash</span></div></div>
+          <div class="tkrow"><div class="tkev"><div class="d" style="background:var(--emerald)"></div>M-PESA matched &rarr; INV-3310 allocated</div><div class="tkmeta"><span>Quickmart Karen &middot; KES 84,500</span><span class="tktag" style="background:var(--emerald-bg);color:var(--emerald)">Accounts Receivable</span></div></div>
+          <div class="tkrow"><div class="tkev"><div class="d" style="background:var(--violet)"></div>Supplier invoice posted &rarr; AP-2291</div><div class="tkmeta"><span>Bidco Africa &middot; INV-B-5521</span><span class="tktag" style="background:var(--violet-bg);color:var(--violet)">Accounts Payable</span></div></div>
+          <div class="tkrow"><div class="tkev"><div class="d" style="background:var(--amber)"></div>GRN matched &rarr; invoice auto-created</div><div class="tkmeta"><span>Carrefour Junction &middot; DN-7741</span><span class="tktag" style="background:var(--amber-bg);color:var(--amber)">Stores Receiving</span></div></div>
+          <div class="tkrow"><div class="tkev"><div class="d" style="background:var(--coral)"></div>Field order confirmed &rarr; SO-4822</div><div class="tkmeta"><span>Westlands outlet &middot; J. Njore</span><span class="tktag" style="background:var(--coral-bg);color:var(--coral)">Field Sales</span></div></div>
+          <div class="tkrow"><div class="tkev"><div class="d" style="background:var(--cyan)"></div>PO received via WhatsApp &rarr; SO-4823</div><div class="tkmeta"><span>Tuskys Thika Rd &middot; PO-0041</span><span class="tktag" style="background:var(--cyan-bg);color:var(--cyan)">Order to Cash</span></div></div>
+          <div class="tkrow"><div class="tkev"><div class="d" style="background:var(--violet)"></div>Credit note matched &rarr; AP-2292</div><div class="tkmeta"><span>Unilever Kenya &middot; CN-112</span><span class="tktag" style="background:var(--violet-bg);color:var(--violet)">Accounts Payable</span></div></div>
+          <div class="tkrow"><div class="tkev"><div class="d" style="background:var(--emerald)"></div>Remittance advice parsed &rarr; 3 invoices cleared</div><div class="tkmeta"><span>Uchumi Ngong &middot; KES 210,000</span><span class="tktag" style="background:var(--emerald-bg);color:var(--emerald)">Accounts Receivable</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section id="stats-s" aria-label="Key metrics">
+  <div class="scells">
+    <div class="sc rev">
+      <div class="scn" data-target="30">30s</div>
+      <div class="scl">Average time<br/>order to ERP</div>
+    </div>
+    <div class="sc rev rev-d1">
+      <div class="scn" data-target="99">99%</div>
+      <div class="scl">Document extraction<br/>accuracy</div>
+    </div>
+    <div class="sc rev rev-d2">
+      <div class="scn">12+</div>
+      <div class="scl">ERP integrations<br/>live today</div>
+    </div>
+    <div class="sc rev rev-d3">
+      <div class="scn">5</div>
+      <div class="scl">Finance workflows<br/>automated</div>
+    </div>
+    <div class="sc rev rev-d4">
+      <div class="scn">3</div>
+      <div class="scl">East African<br/>countries covered</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section id="how" aria-label="How Zeplo works">
+  <div class="wrap">
+    <div class="sec-center rev">
+      <div class="ey" style="color:var(--cyan)"><div class="pulse" style="background:var(--cyan)"></div>How it works</div>
+      <h2 class="disp lg" style="margin-bottom:20px">From document to ERP<br/>in four steps</h2>
+      <p class="lead">No manual data entry. No re-keying. Zeplo AI handles every format, every channel, every time.</p>
+    </div>
+    <div class="how-steps">
+      <div class="hstep rev rev-d1">
+        <div class="hstep-num">01</div>
+        <div class="hstep-ico">📨</div>
+        <div class="hstep-t">Document arrives</div>
+        <div class="hstep-d">Via email, WhatsApp, mobile photo, PDF upload, or direct API. Any channel, any format.</div>
+      </div>
+      <div class="hstep rev rev-d2">
+        <div class="hstep-num">02</div>
+        <div class="hstep-ico">🤖</div>
+        <div class="hstep-t">AI extracts & validates</div>
+        <div class="hstep-d">Our models parse line items, amounts, dates, suppliers and PO references with 99% accuracy.</div>
+      </div>
+      <div class="hstep rev rev-d3">
+        <div class="hstep-num">03</div>
+        <div class="hstep-ico">🔗</div>
+        <div class="hstep-t">Rules engine matches</div>
+        <div class="hstep-d">Automatic 3-way matching against open POs, GRNs and delivery notes catches discrepancies.</div>
+      </div>
+      <div class="hstep rev rev-d4">
+        <div class="hstep-num">04</div>
+        <div class="hstep-ico">✅</div>
+        <div class="hstep-t">Posted to ERP</div>
+        <div class="hstep-d">Transactions land in your ERP — SAP, Sage, QuickBooks, Odoo — with full audit trail.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PLATFORM PILLARS ===== -->
+<div id="pillars">
+
+<!-- Pillar 1: Order to Cash -->
+<section class="pi-sec" aria-label="Order to Cash">
+  <div class="pi-bg" aria-hidden="true">O2C</div>
+  <div class="pi-inner">
+    <div>
+      <div class="pi-num rev" style="color:var(--cyan)">01 / Order to Cash</div>
+      <h2 class="disp lg pi-title rev rev-d1">Customer POs processed in seconds</h2>
+      <p class="body pi-desc rev rev-d2">Whether your retail customer sends a WhatsApp photo, a scanned PDF or an EDI file, Zeplo reads it, validates stock and credit, and creates the sales order — before your rep finishes their morning tea.</p>
+      <div class="flows rev rev-d3">
+        <div class="flow"><div class="fi">📱</div><div class="fl">WhatsApp PO received</div><div class="fr" style="background:var(--cyan-bg);color:var(--cyan)">→ SO created</div></div>
+        <div class="flow"><div class="fi">📧</div><div class="fl">Email PDF order</div><div class="fr" style="background:var(--cyan-bg);color:var(--cyan)">→ Auto-parsed</div></div>
+        <div class="flow"><div class="fi">🖨️</div><div class="fl">Scanned fax order</div><div class="fr" style="background:var(--cyan-bg);color:var(--cyan)">→ OCR extracted</div></div>
+        <div class="flow"><div class="fi">🔄</div><div class="fl">Credit limit checked</div><div class="fr" style="background:var(--cyan-bg);color:var(--cyan)">→ Real-time ERP</div></div>
+        <div class="flow"><div class="fi">✅</div><div class="fl">Customer notified</div><div class="fr" style="background:var(--cyan-bg);color:var(--cyan)">→ &lt;30 seconds</div></div>
+      </div>
+    </div>
+    <div class="pr">
+      <div class="psc rev rev-d1">
+        <div class="psn" style="color:var(--cyan)">94%</div>
+        <div class="psl">Reduction in manual order entry time for customers using Zeplo O2C</div>
+      </div>
+      <div class="psc rev rev-d2">
+        <div class="psn" style="color:var(--emerald)">3× faster</div>
+        <div class="psl">Order confirmation speed vs. previous manual process</div>
+      </div>
+      <div class="psc rev rev-d3">
+        <div style="font-size:.875rem;font-weight:600;color:var(--muted);margin-bottom:14px;letter-spacing:.06em;text-transform:uppercase">Key capabilities</div>
+        <div class="pclist">
+          <div class="pc"><div class="pci" style="background:var(--cyan-bg);color:var(--cyan)">✓</div>Multi-format PO ingestion</div>
+          <div class="pc"><div class="pci" style="background:var(--cyan-bg);color:var(--cyan)">✓</div>Real-time stock availability check</div>
+          <div class="pc"><div class="pci" style="background:var(--cyan-bg);color:var(--cyan)">✓</div>Customer credit limit enforcement</div>
+          <div class="pc"><div class="pci" style="background:var(--cyan-bg);color:var(--cyan)">✓</div>Auto-confirmation to buyer</div>
+          <div class="pc"><div class="pci" style="background:var(--cyan-bg);color:var(--cyan)">✓</div>Downstream delivery note trigger</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pillar 2: Accounts Receivable -->
+<section class="pi-sec" style="background:var(--surface)" aria-label="Accounts Receivable">
+  <div class="pi-bg" aria-hidden="true">AR</div>
+  <div class="pi-inner rev">
+    <div>
+      <div class="pi-num rev" style="color:var(--emerald)">02 / Accounts Receivable</div>
+      <h2 class="disp lg pi-title rev rev-d1">M-PESA, bank transfers &amp; cheques — all auto-matched</h2>
+      <p class="body pi-desc rev rev-d2">Zeplo reads remittance advices from any format, automatically allocates M-PESA till payments, EFT transfers and cheques to open invoices — and flags discrepancies before they become disputes.</p>
+      <div class="flows rev rev-d3">
+        <div class="flow"><div class="fi">💳</div><div class="fl">M-PESA Paybill received</div><div class="fr" style="background:var(--emerald-bg);color:var(--emerald)">→ Auto-matched</div></div>
+        <div class="flow"><div class="fi">🏦</div><div class="fl">Bank EFT credit</div><div class="fr" style="background:var(--emerald-bg);color:var(--emerald)">→ Allocated</div></div>
+        <div class="flow"><div class="fi">📄</div><div class="fl">Remittance advice email</div><div class="fr" style="background:var(--emerald-bg);color:var(--emerald)">→ Parsed</div></div>
+        <div class="flow"><div class="fi">⚠️</div><div class="fl">Short payment detected</div><div class="fr" style="background:var(--coral-bg);color:var(--coral)">→ Flagged</div></div>
+        <div class="flow"><div class="fi">📊</div><div class="fl">Ageing updated</div><div class="fr" style="background:var(--emerald-bg);color:var(--emerald)">→ Real-time</div></div>
+      </div>
+    </div>
+    <div class="pr">
+      <div class="psc rev rev-d1">
+        <div class="psn" style="color:var(--emerald)">85%</div>
+        <div class="psl">Reduction in DSO (Days Sales Outstanding) reported by customers in first 90 days</div>
+      </div>
+      <div class="psc rev rev-d2">
+        <div style="font-size:.875rem;font-weight:600;color:var(--muted);margin-bottom:14px;letter-spacing:.06em;text-transform:uppercase">Key capabilities</div>
+        <div class="pclist">
+          <div class="pc"><div class="pci" style="background:var(--emerald-bg);color:var(--emerald)">✓</div>M-PESA, Airtel Money, T-Kash support</div>
+          <div class="pc"><div class="pci" style="background:var(--emerald-bg);color:var(--emerald)">✓</div>Bank statement reconciliation</div>
+          <div class="pc"><div class="pci" style="background:var(--emerald-bg);color:var(--emerald)">✓</div>Remittance parsing (email, PDF, Excel)</div>
+          <div class="pc"><div class="pci" style="background:var(--emerald-bg);color:var(--emerald)">✓</div>Dispute detection &amp; workflow</div>
+          <div class="pc"><div class="pci" style="background:var(--emerald-bg);color:var(--emerald)">✓</div>Live ageing dashboard</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pillar 3: Accounts Payable -->
+<section class="pi-sec" aria-label="Accounts Payable">
+  <div class="pi-bg" aria-hidden="true">AP</div>
+  <div class="pi-inner">
+    <div>
+      <div class="pi-num rev" style="color:var(--violet)">03 / Accounts Payable</div>
+      <h2 class="disp lg pi-title rev rev-d1">Supplier invoices approved without the manual shuffle</h2>
+      <p class="body pi-desc rev rev-d2">Capture supplier invoices from any channel. Zeplo matches against approved POs, validates tax compliance, routes for approval and posts to your AP ledger — with full KRA e-invoice readiness.</p>
+      <div class="flows rev rev-d3">
+        <div class="flow"><div class="fi">📥</div><div class="fl">Invoice received (email/portal)</div><div class="fr" style="background:var(--violet-bg);color:var(--violet)">→ Captured</div></div>
+        <div class="flow"><div class="fi">🔍</div><div class="fl">3-way match vs PO &amp; GRN</div><div class="fr" style="background:var(--violet-bg);color:var(--violet)">→ Validated</div></div>
+        <div class="flow"><div class="fi">🧾</div><div class="fl">KRA PIN &amp; tax checked</div><div class="fr" style="background:var(--violet-bg);color:var(--violet)">→ Compliant</div></div>
+        <div class="flow"><div class="fi">👤</div><div class="fl">Routed for approval</div><div class="fr" style="background:var(--violet-bg);color:var(--violet)">→ Workflow</div></div>
+        <div class="flow"><div class="fi">✅</div><div class="fl">Posted to AP ledger</div><div class="fr" style="background:var(--violet-bg);color:var(--violet)">→ Auto-posted</div></div>
+      </div>
+    </div>
+    <div class="pr">
+      <div class="psc rev rev-d1">
+        <div class="psn" style="color:var(--violet)">72h→4h</div>
+        <div class="psl">Average AP cycle time reduction from 72 hours to 4 hours after Zeplo deployment</div>
+      </div>
+      <div class="psc rev rev-d2">
+        <div style="font-size:.875rem;font-weight:600;color:var(--muted);margin-bottom:14px;letter-spacing:.06em;text-transform:uppercase">Key capabilities</div>
+        <div class="pclist">
+          <div class="pc"><div class="pci" style="background:var(--violet-bg);color:var(--violet)">✓</div>KRA eTIMS / e-invoice compliance</div>
+          <div class="pc"><div class="pci" style="background:var(--violet-bg);color:var(--violet)">✓</div>3-way PO–GRN–invoice match</div>
+          <div class="pc"><div class="pci" style="background:var(--violet-bg);color:var(--violet)">✓</div>Duplicate invoice detection</div>
+          <div class="pc"><div class="pci" style="background:var(--violet-bg);color:var(--violet)">✓</div>Multi-currency (KES, UGX, TZS, USD)</div>
+          <div class="pc"><div class="pci" style="background:var(--violet-bg);color:var(--violet)">✓</div>Configurable approval workflows</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pillar 4: Stores Receiving -->
+<section class="pi-sec" style="background:var(--surface)" aria-label="Stores Receiving">
+  <div class="pi-bg" aria-hidden="true">GRN</div>
+  <div class="pi-inner rev">
+    <div>
+      <div class="pi-num rev" style="color:var(--amber)">04 / Stores Receiving</div>
+      <h2 class="disp lg pi-title rev rev-d1">Dock to ERP in 60 seconds</h2>
+      <p class="body pi-desc rev rev-d2">Your stores team scans a delivery note or captures a photo on their phone. Zeplo creates the GRN, matches it to the open PO, flags quantity or price variances and triggers the AP payment run.</p>
+      <div class="flows rev rev-d3">
+        <div class="flow"><div class="fi">📷</div><div class="fl">Delivery note photographed</div><div class="fr" style="background:var(--amber-bg);color:var(--amber)">→ Scanned</div></div>
+        <div class="flow"><div class="fi">📦</div><div class="fl">Quantities extracted &amp; verified</div><div class="fr" style="background:var(--amber-bg);color:var(--amber)">→ Matched</div></div>
+        <div class="flow"><div class="fi">📋</div><div class="fl">GRN created in ERP</div><div class="fr" style="background:var(--amber-bg);color:var(--amber)">→ Auto-GRN</div></div>
+        <div class="flow"><div class="fi">⚡</div><div class="fl">Variance &gt;2% flagged</div><div class="fr" style="background:var(--coral-bg);color:var(--coral)">→ Alert sent</div></div>
+        <div class="flow"><div class="fi">💸</div><div class="fl">AP payment run triggered</div><div class="fr" style="background:var(--amber-bg);color:var(--amber)">→ 60 seconds</div></div>
+      </div>
+    </div>
+    <div class="pr">
+      <div class="psc rev rev-d1">
+        <div class="psn" style="color:var(--amber)">60s</div>
+        <div class="psl">Fastest dock-to-ERP time recorded. Average across all Zeplo customers is under 90 seconds.</div>
+      </div>
+      <div class="psc rev rev-d2">
+        <div style="font-size:.875rem;font-weight:600;color:var(--muted);margin-bottom:14px;letter-spacing:.06em;text-transform:uppercase">Key capabilities</div>
+        <div class="pclist">
+          <div class="pc"><div class="pci" style="background:var(--amber-bg);color:var(--amber)">✓</div>Mobile GRN capture (iOS &amp; Android)</div>
+          <div class="pc"><div class="pci" style="background:var(--amber-bg);color:var(--amber)">✓</div>Barcode / QR scanning</div>
+          <div class="pc"><div class="pci" style="background:var(--amber-bg);color:var(--amber)">✓</div>Variance rules engine</div>
+          <div class="pc"><div class="pci" style="background:var(--amber-bg);color:var(--amber)">✓</div>Partial delivery handling</div>
+          <div class="pc"><div class="pci" style="background:var(--amber-bg);color:var(--amber)">✓</div>Offline mode for low-connectivity</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pillar 5: Field Sales -->
+<section class="pi-sec" aria-label="Field Sales">
+  <div class="pi-bg" aria-hidden="true">VAN</div>
+  <div class="pi-inner">
+    <div>
+      <div class="pi-num rev" style="color:var(--coral)">05 / Field Sales</div>
+      <h2 class="disp lg pi-title rev rev-d1">Your van reps, supercharged</h2>
+      <p class="body pi-desc rev rev-d2">Zeplo's mobile field-sales app lets your reps place orders, record cash &amp; M-PESA collections, manage market returns and photograph damaged stock — all syncing live to the ERP, even on 2G.</p>
+      <div class="flows rev rev-d3">
+        <div class="flow"><div class="fi">🚐</div><div class="fl">Van rep opens order screen</div><div class="fr" style="background:var(--coral-bg);color:var(--coral)">→ Offline-first</div></div>
+        <div class="flow"><div class="fi">🛒</div><div class="fl">Order captured at outlet</div><div class="fr" style="background:var(--coral-bg);color:var(--coral)">→; Instant SO</div></div>
+        <div class="flow"><div class="fi">💵</div><div class="fl">Cash / M-PESA collected</div><div class="fr" style="background:var(--coral-bg);color:var(--coral)">→ Reconciled</div></div>
+        <div class="flow"><div class="fi">↩️</div><div class="fl">Market return raised</div><div class="fr" style="background:var(--coral-bg);color:var(--coral)">→ Credit note</div></div>
+        <div class="flow"><div class="fi">📡</div><div class="fl">Syncs to ERP on signal</div><div class="fr" style="background:var(--coral-bg);color:var(--coral)">→ 2G/3G/4G</div></div>
+      </div>
+    </div>
+    <div class="pr">
+      <div class="psc rev rev-d1">
+        <div class="psn" style="color:var(--coral)">2×</div>
+        <div class="psl">More outlets visited per rep per day — because they spend zero time on paperwork</div>
+      </div>
+      <div class="psc rev rev-d2">
+        <div style="font-size:.875rem;font-weight:600;color:var(--muted);margin-bottom:14px;letter-spacing:.06em;text-transform:uppercase">Key capabilities</div>
+        <div class="pclist">
+          <div class="pc"><div class="pci" style="background:var(--coral-bg);color:var(--coral)">✓</div>Offline-first Android app</div>
+          <div class="pc"><div class="pci" style="background:var(--coral-bg);color:var(--coral)">✓</div>GPS route &amp; outlet tracking</div>
+          <div class="pc"><div class="pci" style="background:var(--coral-bg);color:var(--coral)">✓</div>M-PESA &amp; cash collection</div>
+          <div class="pc"><div class="pci" style="background:var(--coral-bg);color:var(--coral)">✓</div>Market returns &amp; damage photos</div>
+          <div class="pc"><div class="pci" style="background:var(--coral-bg);color:var(--coral)">✓</div>Supervisor dashboard &amp; alerts</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- end #pillars -->
+
+<!-- ===== FORMATS ===== -->
+<section id="formats" aria-label="Supported document formats">
+  <div class="wrap">
+    <div class="sec-center rev">
+      <div class="ey" style="color:var(--violet)"><div class="pulse" style="background:var(--violet)"></div>Document intelligence</div>
+      <h2 class="disp lg" style="margin-bottom:20px">Any format. Zero friction.</h2>
+      <p class="lead">Zeplo reads documents that would defeat any other automation tool — handwritten, mixed-language, low-resolution, non-standard.</p>
+    </div>
+    <div class="fg">
+      <div class="fc rev rev-d1"><span class="fi2">📄</span><div class="fn">Structured PDFs</div><div class="fd">Machine-readable supplier invoices, purchase orders and delivery notes. Extracted in milliseconds.</div></div>
+      <div class="fc rev rev-d2"><span class="fi2">📸</span><div class="fn">Phone Photos</div><div class="fd">WhatsApp snapshots of handwritten delivery dockets, till receipts or scanned faxes. Our OCR handles it.</div></div>
+      <div class="fc rev rev-d3"><span class="fi2">📊</span><div class="fn">Excel &amp; CSV</div><div class="fd">Remittance advices and order sheets in any column layout. Zeplo maps them to your ERP fields automatically.</div></div>
+      <div class="fc rev rev-d1"><span class="fi2">📧</span><div class="fn">Email Body Text</div><div class="fd">Plain-text orders pasted directly into an email body. Our NLP engine extracts items, prices and references.</div></div>
+      <div class="fc rev rev-d2"><span class="fi2">🔌</span><div class="fn">EDI &amp; XML</div><div class="fd">Retail-standard EDI 850 / EDIFACT and custom XML formats from large-chain buyers like Naivas and Carrefour.</div></div>
+      <div class="fc rev rev-d3"><span class="fi2">📱</span><div class="fn">WhatsApp Messages</div><div class="fd">Freeform WhatsApp order messages parsed by AI. "Send 20 cases Sprite, 10 Fanta" becomes a live sales order.</div></div>
+      <div class="fc rev rev-d1"><span class="fi2">🗂️</span><div class="fn">Scanned Faxes</div><div class="fd">Legacy fax-to-email pipelines still used by some retailers? Zeplo reads those too, without any special setup.</div></div>
+      <div class="fc rev rev-d2"><span class="fi2">✍️</span><div class="fn">Handwritten Forms</div><div class="fd">Manual GRN books, handwritten delivery notes and field order pads captured on mobile, extracted instantly.</div></div>
+      <div class="fc rev rev-d3"><span class="fi2">🌐</span><div class="fn">Buyer Portals</div><div class="fd">Automated collection from retailer supplier portals via secure integrations — no manual login required.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ERP INTEGRATIONS ===== -->
+<section id="erps" aria-label="ERP integrations">
+  <div class="wrap">
+    <div class="sec-center rev">
+      <div class="ey" style="color:var(--cyan)"><div class="pulse" style="background:var(--cyan)"></div>Integrations</div>
+      <h2 class="disp lg" style="margin-bottom:20px">Works with your ERP.<br/>Out of the box.</h2>
+      <p class="lead">Pre-built connectors for every major system used in East Africa. New ERPs added in under 2 weeks.</p>
+    </div>
+    <div class="echips">
+      <div class="ech rev rev-d1"><div class="eico">🟦</div>SAP Business One<span class="elive">Live</span></div>
+      <div class="ech rev rev-d2"><div class="eico">🟩</div>Sage 300<span class="elive">Live</span></div>
+      <div class="ech rev rev-d1"><div class="eico">🟧</div>QuickBooks Online<span class="elive">Live</span></div>
+      <div class="ech rev rev-d2"><div class="eico">🟪</div>Odoo 16 / 17<span class="elive">Live</span></div>
+      <div class="ech rev rev-d3"><div class="eico">🔵</div>Microsoft Dynamics 365<span class="elive">Live</span></div>
+      <div class="ech rev rev-d1"><div class="eico">🟫</div>Navision / Business Central<span class="elive">Live</span></div>
+      <div class="ech rev rev-d2"><div class="eico">🔴</div>Oracle NetSuite<span class="elive">Live</span></div>
+      <div class="ech rev rev-d3"><div class="eico">🟡</div>Epicor Prophet 21</div>
+      <div class="ech rev rev-d1"><div class="eico">⚫</div>Sage X3</div>
+      <div class="ech rev rev-d2"><div class="eico">🟤</div>Tally ERP 9</div>
+      <div class="ech rev rev-d3"><div class="eico">🔷</div>Priority ERP</div>
+      <div class="ech rev rev-d1"><div class="eico">🔶</div>Custom / In-house ERP</div>
+    </div>
+    <p class="enote rev">Don't see your ERP? <a href="#contact">Talk to us</a> — we connect to any system with an API or flat-file interface.</p>
+  </div>
+</section>
+
+<!-- ===== CHANNELS ===== -->
+<section id="channels" aria-label="Input channels">
+  <div class="wrap">
+    <div class="chg">
+      <div>
+        <div class="ey rev" style="color:var(--emerald)"><div class="pulse" style="background:var(--emerald)"></div>Input channels</div>
+        <h2 class="disp lg rev rev-d1" style="margin-bottom:20px">Meet your team where they already work</h2>
+        <p class="lead rev rev-d2" style="margin-bottom:36px">You shouldn't have to change how your team works to benefit from automation. Zeplo plugs into the channels you already use — WhatsApp, email, mobile apps, web portals and direct ERP hooks.</p>
+        <a href="#contact" class="btn btn-c rev rev-d3">See a live demo →</a>
+      </div>
+      <div class="chcards">
+        <div class="chcard rev rev-d1"><div class="chico" style="background:var(--emerald-bg)">💬</div><div class="chn">WhatsApp Business API</div></div>
+        <div class="chcard rev rev-d2"><div class="chico" style="background:var(--cyan-bg)">📧</div><div class="chn">Email Inbox Monitor</div></div>
+        <div class="chcard rev rev-d3"><div class="chico" style="background:var(--violet-bg)">📱</div><div class="chn">Mobile App (iOS &amp; Android)</div></div>
+        <div class="chcard rev rev-d1"><div class="chico" style="background:var(--amber-bg)">🌐</div><div class="chn">Web Upload Portal</div></div>
+        <div class="chcard rev rev-d2"><div class="chico" style="background:var(--coral-bg)">🔌</div><div class="chn">REST API &amp; Webhooks</div></div>
+        <div class="chcard rev rev-d3"><div class="chico" style="background:var(--cyan-bg)">🖨️</div><div class="chn">Fax-to-Email Bridge</div></div>
+        <div class="chcard rev rev-d1"><div class="chico" style="background:var(--emerald-bg)">🏪</div><div class="chn">Retailer Supplier Portals</div></div>
+        <div class="chcard rev rev-d2"><div class="chico" style="background:var(--violet-bg)">📡</div><div class="chn">EDI / SFTP Pipelines</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BEFORE / AFTER COMPARE ===== -->
+<section id="compare" aria-label="Before and after comparison">
+  <div class="wrap">
+    <div class="sec-center rev">
+      <div class="ey" style="color:var(--coral)"><div class="pulse" style="background:var(--coral)"></div>The transformation</div>
+      <h2 class="disp lg" style="margin-bottom:20px">Before Zeplo vs. After Zeplo</h2>
+      <p class="lead">See exactly what changes when you automate your finance operations with Zeplo AI.</p>
+    </div>
+    <div class="cmg">
+      <div class="cmc b4 rev rev-d1">
+        <div class="cmh">😰 Before Zeplo</div>
+        <div class="cmi"><div class="cmii">❌</div>Orders keyed manually from WhatsApp — 2–4 hours per batch</div>
+        <div class="cmi"><div class="cmii">❌</div>M-PESA payments matched by scanning phone statements manually</div>
+        <div class="cmi"><div class="cmii">❌</div>Supplier invoices stacked in a tray, AP runs 1× per week</div>
+        <div class="cmi"><div class="cmii">❌</div>GRNs written by hand at the dock, keyed later (often wrong)</div>
+        <div class="cmi"><div class="cmii">❌</div>Field reps fill paper order books, re-entered at day-end</div>
+        <div class="cmi"><div class="cmii">❌</div>Month-end close takes 5–7 days of reconciliation firefighting</div>
+        <div class="cmi"><div class="cmii">❌</div>Errors discovered after statements are sent to customers</div>
+        <div class="cmi"><div class="cmii">❌</div>Finance team growing headcount just to keep up with volume</div>
+      </div>
+      <div class="cmc af rev rev-d2">
+        <div class="cmh">✨ After Zeplo</div>
+        <div class="cmi"><div class="cmii" style="color:var(--cyan)">✓</div>Orders auto-created in ERP under 30 seconds, any format</div>
+        <div class="cmi"><div class="cmii" style="color:var(--cyan)">✓</div>M-PESA &amp; bank payments auto-allocated on arrival</div>
+        <div class="cmi"><div class="cmii" style="color:var(--cyan)">✓</div>Invoices auto-posted within 4 hours of receipt</div>
+        <div class="cmi"><div class="cmii" style="color:var(--cyan)">✓</div>GRN created from phone photo in under 60 seconds</div>
+        <div class="cmi"><div class="cmii" style="color:var(--cyan)">✓</div>Field orders sync live — ERP updated before rep leaves outlet</div>
+        <div class="cmi"><div class="cmii" style="color:var(--cyan)">✓</div>Month-end close in under 1 day with clean, reconciled data</div>
+        <div class="cmi"><div class="cmii" style="color:var(--cyan)">✓</div>Errors caught before posting — full audit trail every step</div>
+        <div class="cmi"><div class="cmii" style="color:var(--cyan)">✓</div>Finance team focuses on analysis, not data entry</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMPLIANCE ===== -->
+<section id="compliance" aria-label="Compliance and security">
+  <div class="wrap">
+    <div class="compg">
+      <div>
+        <div class="ey rev" style="color:var(--cyan)"><div class="pulse" style="background:var(--cyan)"></div>Compliance &amp; Security</div>
+        <h2 class="disp lg rev rev-d1" style="margin-bottom:20px">Built for the East Africa regulatory environment</h2>
+        <p class="lead rev rev-d2" style="margin-bottom:28px">From KRA eTIMS e-invoicing to Uganda's URA EFRIS, Zeplo keeps your tax compliance automatic and your data protected to international standards.</p>
+        <div class="compbr rev rev-d3">
+          <div class="compb">🇰🇪 Kenya KRA eTIMS</div>
+          <div class="compb">🇺🇬 Uganda URA EFRIS</div>
+          <div class="compb">🇹🇿 Tanzania TRA</div>
+          <div class="compb">🔒 ISO 27001</div>
+          <div class="compb">🛡️ SOC 2 Type II</div>
+          <div class="compb">🔐 AES-256 Encryption</div>
+          <div class="compb">☁️ Data residency in Africa</div>
+        </div>
+      </div>
+      <div class="compitems">
+        <div class="compitem rev rev-d1">
+          <div class="compico">🧾</div>
+          <div>
+            <div class="compititle">KRA eTIMS Integration</div>
+            <div class="compibody">Every invoice posted through Zeplo is automatically submitted to the Kenya Revenue Authority's eTIMS system. No separate workflow — compliance is built into the posting step.</div>
+          </div>
+        </div>
+        <div class="compitem rev rev-d2">
+          <div class="compico">🔍</div>
+          <div>
+            <div class="compititle">Full audit trail</div>
+            <div class="compibody">Every action — extraction, matching, approval, posting — is logged with timestamp, user and source document reference. Immutable records for auditor access.</div>
+          </div>
+        </div>
+        <div class="compitem rev rev-d3">
+          <div class="compico">🔒</div>
+          <div>
+            <div class="compititle">Enterprise-grade security</div>
+            <div class="compibody">AES-256 encryption at rest and in transit. Role-based access controls. Data residency options within East Africa. SSO via SAML 2.0 and OIDC supported.</div>
+          </div>
+        </div>
+        <div class="compitem rev rev-d4">
+          <div class="compico">🌍</div>
+          <div>
+            <div class="compititle">Multi-currency &amp; multi-entity</div>
+            <div class="compibody">Handle KES, UGX, TZS, USD and EUR within a single platform. Manage multiple legal entities, warehouses and cost centres under one Zeplo account.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="proof" aria-label="Customer testimonials">
+  <div class="wrap">
+    <div class="sec-center rev">
+      <div class="ey" style="color:var(--amber)"><div class="pulse" style="background:var(--amber)"></div>Customer stories</div>
+      <h2 class="disp lg" style="margin-bottom:20px">Trusted by finance teams across East Africa</h2>
+      <p class="lead">From FMCG distributors to retail chains, here's what teams say after going live with Zeplo.</p>
+    </div>
+    <div class="prg">
+      <div class="prc rev rev-d1">
+        <div class="prstars">★★★★★</div>
+        <p class="prq">"We were keying 400 WhatsApp orders a day into SAP. Zeplo eliminated that entirely. Our order entry team now handles exceptions only — about 8 orders a day. The rest are fully automated."</p>
+        <div class="prby"><div class="prav">👨‍💼</div><div><div class="prn">James Mwangi</div><div class="prco">Head of Sales Operations, Nairobi FMCG Distributor</div></div></div>
+      </div>
+      <div class="prc rev rev-d2">
+        <div class="prstars">★★★★★</div>
+        <p class="prq">"Our DSO dropped from 47 days to 19 days in three months. The M-PESA auto-matching alone recovered KES 2.4M in payments that had been sitting unallocated for weeks."</p>
+        <div class="prby"><div class="prav">👩‍💼</div><div><div class="prn">Grace Achieng</div><div class="prco">CFO, Consumer Goods Manufacturer, Mombasa</div></div></div>
+      </div>
+      <div class="prc rev rev-d1">
+        <div class="prstars">★★★★★</div>
+        <p class="prq">"The dock-to-ERP time at our Kampala warehouse used to be 2 days. Now the GRN is in the system before the truck leaves the gate. AP pays on time, suppliers are happy, and we get early-payment discounts."</p>
+        <div class="prby"><div class="prav">👨‍💼</div><div><div class="prn">Robert Ssemakula</div><div class="prco">Operations Director, Kampala Distribution Group</div></div></div>
+      </div>
+      <div class="prc rev rev-d2">
+        <div class="prstars">★★★★★</div>
+        <p class="prq">"I was sceptical about AI reading our messy handwritten delivery notes. Zeplo handled them better than our staff did. The accuracy rate after training was 98.7% — better than manual."</p>
+        <div class="prby"><div class="prav">👩‍💼</div><div><div class="prn">Amina Hassan</div><div class="prco">Finance Manager, Dar es Salaam Retailer</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section id="pricing" aria-label="Pricing plans">
+  <div class="wrap">
+    <div class="sec-center rev">
+      <div class="ey" style="color:var(--cyan)"><div class="pulse" style="background:var(--cyan)"></div>Pricing</div>
+      <h2 class="disp lg" style="margin-bottom:20px">Simple, transparent pricing</h2>
+      <p class="lead">Flat monthly fee. No per-transaction charges. No surprises. Cancel anytime.</p>
+    </div>
+    <div class="pricing-grid">
+      <!-- Starter -->
+      <div class="plan rev rev-d1">
+        <div class="plan-name">Starter</div>
+        <div class="plan-desc">Perfect for growing distributors and SMEs taking their first steps in automation.</div>
+        <div class="plan-price">KES 45,000<span>/mo</span></div>
+        <div class="plan-period">Billed monthly · ~USD 340</div>
+        <div class="plan-features">
+          <div class="pf"><div class="pf-check">✓</div>Up to 500 documents/month</div>
+          <div class="pf"><div class="pf-check">✓</div>Order to Cash + AR modules</div>
+          <div class="pf"><div class="pf-check">✓</div>1 ERP integration</div>
+          <div class="pf"><div class="pf-check">✓</div>Email &amp; WhatsApp channels</div>
+          <div class="pf"><div class="pf-check">✓</div>99% accuracy guarantee</div>
+          <div class="pf"><div class="pf-check">✓</div>Standard support (email)</div>
+          <div class="pf"><div class="pf-x" style="color:var(--dimmer)">✗</div><span style="color:var(--dimmer)">AP &amp; Stores Receiving</span></div>
+          <div class="pf"><div class="pf-x" style="color:var(--dimmer)">✗</div><span style="color:var(--dimmer)">Field Sales app</span></div>
+        </div>
+        <a href="#contact" class="btn btn-o" style="width:100%;justify-content:center">Get started</a>
+      </div>
+      <!-- Growth (featured) -->
+      <div class="plan featured rev rev-d2">
+        <div class="plan-badge">Most Popular</div>
+        <div class="plan-name">Growth</div>
+        <div class="plan-desc">Full platform access for established businesses with multiple workflows and teams.</div>
+        <div class="plan-price">KES 120,000<span>/mo</span></div>
+        <div class="plan-period">Billed monthly · ~USD 900</div>
+        <div class="plan-features">
+          <div class="pf"><div class="pf-check">✓</div>Up to 2,000 documents/month</div>
+          <div class="pf"><div class="pf-check">✓</div>All 5 workflow modules</div>
+          <div class="pf"><div class="pf-check">✓</div>Up to 3 ERP integrations</div>
+          <div class="pf"><div class="pf-check">✓</div>All channels inc. mobile app</div>
+          <div class="pf"><div class="pf-check">✓</div>KRA eTIMS compliance</div>
+          <div class="pf"><div class="pf-check">✓</div>Field Sales mobile app (10 users)</div>
+          <div class="pf"><div class="pf-check">✓</div>Priority support (phone + email)</div>
+          <div class="pf"><div class="pf-check">✓</div>Dedicated onboarding specialist</div>
+        </div>
+        <a href="#contact" class="btn btn-c" style="width:100%;justify-content:center">Book a demo</a>
+      </div>
+      <!-- Enterprise -->
+      <div class="plan rev rev-d3">
+        <div class="plan-name">Enterprise</div>
+        <div class="plan-desc">Custom volumes, multi-entity, multi-country deployments with dedicated engineering support.</div>
+        <div class="plan-price">Custom</div>
+        <div class="plan-period">Annual contract · Volume discounts</div>
+        <div class="plan-features">
+          <div class="pf"><div class="pf-check">✓</div>Unlimited documents</div>
+          <div class="pf"><div class="pf-check">✓</div>All 5 modules + custom workflows</div>
+          <div class="pf"><div class="pf-check">✓</div>Unlimited ERP integrations</div>
+          <div class="pf"><div class="pf-check">✓</div>Multi-country (KE, UG, TZ +)</div>
+          <div class="pf"><div class="pf-check">✓</div>Full compliance suite (all regions)</div>
+          <div class="pf"><div class="pf-check">✓</div>Unlimited Field Sales users</div>
+          <div class="pf"><div class="pf-check">✓</div>24/7 dedicated support</div>
+          <div class="pf"><div class="pf-check">✓</div>On-premise / private cloud option</div>
+        </div>
+        <a href="#contact" class="btn btn-o" style="width:100%;justify-content:center">Contact sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT / DEMO FORM ===== -->
+<section id="contact" aria-label="Book a demo">
+  <div class="wrap">
+    <div class="contact-g">
+      <div class="contact-info">
+        <div class="ey rev" style="color:var(--cyan)"><div class="pulse" style="background:var(--cyan)"></div>Book a demo</div>
+        <h2 class="disp lg rev rev-d1" style="margin-bottom:20px">See Zeplo process your own documents</h2>
+        <p class="rev rev-d2">Book a 15-minute live demo and we'll show Zeplo processing documents from your own business — purchase orders, invoices, GRNs, remittances. You'll see exactly how it posts to your ERP.</p>
+        <div class="contact-points">
+          <div class="cpoint rev rev-d1">
+            <div class="cpoint-ico">⚡</div>
+            <div>
+              <div class="cpoint-t">Same-day response</div>
+              <div class="cpoint-d">Our East Africa team responds within 2 hours during business hours (EAT).</div>
+            </div>
+          </div>
+          <div class="cpoint rev rev-d2">
+            <div class="cpoint-ico">🎯</div>
+            <div>
+              <div class="cpoint-t">Your documents, your ERP</div>
+              <div class="cpoint-d">Send us a sample document and we'll demo Zeplo parsing it live during the call.</div>
+            </div>
+          </div>
+          <div class="cpoint rev rev-d3">
+            <div class="cpoint-ico">📅</div>
+            <div>
+              <div class="cpoint-t">Go live in 2 weeks</div>
+              <div class="cpoint-d">Average time from first demo to live ERP integration is 14 calendar days.</div>
+            </div>
+          </div>
+          <div class="cpoint rev rev-d4">
+            <div class="cpoint-ico">📍</div>
+            <div>
+              <div class="cpoint-t">Based in Nairobi</div>
+              <div class="cpoint-d">Westlands Business Park, Nairobi, Kenya. Remote demos available for Uganda, Tanzania &amp; beyond.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <div class="form-card rev rev-d2">
+        <form id="demo-form" novalidate aria-label="Book a demo form">
+          <div id="form-fields">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fname">First name <span style="color:var(--coral)">*</span></label>
+                <input type="text" id="fname" name="fname" placeholder="John" required autocomplete="given-name"/>
+              </div>
+              <div class="form-group">
+                <label for="lname">Last name <span style="color:var(--coral)">*</span></label>
+                <input type="text" id="lname" name="lname" placeholder="Mwangi" required autocomplete="family-name"/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Work email <span style="color:var(--coral)">*</span></label>
+              <input type="email" id="email" name="email" placeholder="john@company.co.ke" required autocomplete="work email"/>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone / WhatsApp</label>
+              <input type="tel" id="phone" name="phone" placeholder="+254 700 000000" autocomplete="tel"/>
+            </div>
+            <div class="form-group">
+              <label for="company">Company name <span style="color:var(--coral)">*</span></label>
+              <input type="text" id="company" name="company" placeholder="Acme Distributors Ltd" required autocomplete="organization"/>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="erp">Your ERP system</label>
+                <select id="erp" name="erp">
+                  <option value="">Select ERP…</option>
+                  <option>SAP Business One</option>
+                  <option>Sage 300</option>
+                  <option>QuickBooks Online</option>
+                  <option>Odoo</option>
+                  <option>Microsoft Dynamics 365</option>
+                  <option>Business Central / Navision</option>
+                  <option>Oracle NetSuite</option>
+                  <option>Tally ERP</option>
+                  <option>Custom / In-house</option>
+                  <option>Not sure yet</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="volume">Monthly document volume</label>
+                <select id="volume" name="volume">
+                  <option value="">Select range…</option>
+                  <option>Under 100</option>
+                  <option>100 – 500</option>
+                  <option>500 – 2,000</option>
+                  <option>2,000 – 10,000</option>
+                  <option>10,000+</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="workflow">Primary workflow of interest</label>
+              <select id="workflow" name="workflow">
+                <option value="">Select workflow…</option>
+                <option>Order to Cash</option>
+                <option>Accounts Receivable</option>
+                <option>Accounts Payable</option>
+                <option>Stores Receiving (GRN)</option>
+                <option>Field Sales</option>
+                <option>All workflows</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Tell us about your current challenge (optional)</label>
+              <textarea id="message" name="message" placeholder="E.g. We process 300 WhatsApp orders daily and key them manually into SAP…"></textarea>
+            </div>
+            <button type="submit" class="form-submit" id="form-btn">
+              Book my 15-minute demo →
+            </button>
+            <p class="form-note">No sales pressure. We'll walk you through a live demo tailored to your documents and ERP.</p>
+          </div>
+          <!-- Success state -->
+          <div class="form-success" id="form-success" role="alert" aria-live="polite">
+            <div class="s-ico">🎉</div>
+            <h3>We'll be in touch within 2 hours!</h3>
+            <p>Check your inbox at <strong id="success-email"></strong> for a calendar link. We're based in Nairobi (EAT) and typically respond same day.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA BANNER ===== -->
+<section id="cta" aria-label="Call to action">
+  <div class="ctaau" aria-hidden="true"></div>
+  <div class="ctaz wrap">
+    <div class="rev">
+      <div class="ey" style="color:var(--cyan);justify-content:center"><div class="pulse" style="background:var(--cyan)"></div>Ready to automate?</div>
+    </div>
+    <h2 class="ctah rev rev-d1">Stop re-keying.<br/>Start growing.</h2>
+    <p class="ctasub rev rev-d2">Join finance teams across Kenya, Uganda and Tanzania who've reclaimed their time with Zeplo AI.</p>
+    <div class="ctaacts rev rev-d3">
+      <a href="#contact" class="btn btn-c">Book a free 15-min demo</a>
+      <a href="#pillars" class="btn btn-o">Explore platform</a>
+    </div>
+    <p class="ctafine rev rev-d4">No setup fees &middot; Live in 2 weeks &middot; Cancel anytime</p>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="footg">
+      <div class="footb">
+        <a href="/" class="nl" style="display:inline-flex;margin-bottom:4px" aria-label="Zeplo AI">
+          <div class="lm"><svg viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M11 2L20 7V15L11 20L2 15V7Z" stroke="#07080D" stroke-width="1.8" fill="none"/><path d="M7.5 11l3 3 5-5" stroke="#07080D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          Zeplo AI
+        </a>
+        <p>Intelligent finance automation for East Africa. Any document. Any ERP. Any channel. Built in Nairobi.</p>
+      </div>
+      <div class="footcol">
+        <h5>Platform</h5>
+        <ul>
+          <li><a href="#pillars">Order to Cash</a></li>
+          <li><a href="#pillars">Accounts Receivable</a></li>
+          <li><a href="#pillars">Accounts Payable</a></li>
+          <li><a href="#pillars">Stores Receiving</a></li>
+          <li><a href="#pillars">Field Sales</a></li>
+        </ul>
+      </div>
+      <div class="footcol">
+        <h5>Integrations</h5>
+        <ul>
+          <li><a href="#erps">SAP Business One</a></li>
+          <li><a href="#erps">Sage 300</a></li>
+          <li><a href="#erps">QuickBooks Online</a></li>
+          <li><a href="#erps">Odoo</a></li>
+          <li><a href="#erps">All integrations →</a></li>
+        </ul>
+      </div>
+      <div class="footcol">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#proof">Customers</a></li>
+          <li><a href="#compliance">Compliance</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#contact">Book a demo</a></li>
+          <li><a href="mailto:hello@zeplo.ai">hello@zeplo.ai</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footbot">
+      <span>© 2026 Zeplo AI Ltd. Nairobi, Kenya. All rights reserved.</span>
+      <div class="foot-socials">
+        <a href="#" class="fsoc" aria-label="LinkedIn">in</a>
+        <a href="#" class="fsoc" aria-label="Twitter / X">𝕏</a>
+        <a href="#" class="fsoc" aria-label="WhatsApp">💬</a>
+      </div>
+      <span><a href="#">Privacy Policy</a> &middot; <a href="#">Terms of Service</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast notification -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span class="toast-ico">✅</span>
+  <span id="toast-msg">Demo request received!</span>
+</div>
+
+<script>
+/* ===== SCROLL REVEAL ===== */
+(function(){
+  const els = document.querySelectorAll('.rev');
+  if(!window.IntersectionObserver){
+    els.forEach(el=>el.classList.add('vis'));
+    return;
+  }
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('vis');
+        obs.unobserve(e.target);
+      }
+    });
+  },{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(el=>obs.observe(el));
+})();
+
+/* ===== STICKY HEADER ===== */
+(function(){
+  const hdr = document.getElementById('site-header');
+  window.addEventListener('scroll',()=>{
+    hdr.classList.toggle('scrolled', window.scrollY > 40);
+  },{passive:true});
+})();
+
+/* ===== MOBILE MENU ===== */
+(function(){
+  const btn  = document.getElementById('hamburger');
+  const menu = document.getElementById('mobile-menu');
+  if(!btn||!menu) return;
+  btn.addEventListener('click',()=>{
+    const open = menu.classList.toggle('open');
+    btn.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  // Close on link click
+  menu.querySelectorAll('a').forEach(a=>{
+    a.addEventListener('click',()=>{
+      menu.classList.remove('open');
+      btn.classList.remove('open');
+      btn.setAttribute('aria-expanded','false');
+    });
+  });
+})();
+
+/* ===== DEMO FORM ===== */
+(function(){
+  const form    = document.getElementById('demo-form');
+  const fields  = document.getElementById('form-fields');
+  const success = document.getElementById('form-success');
+  const emailEl = document.getElementById('success-email');
+  const btn     = document.getElementById('form-btn');
+  if(!form) return;
+
+  function showToast(msg){
+    const t = document.getElementById('toast');
+    const m = document.getElementById('toast-msg');
+    m.textContent = msg;
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'), 4000);
+  }
+
+  function validateEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    // Basic validation
+    const fname   = form.fname.value.trim();
+    const lname   = form.lname.value.trim();
+    const email   = form.email.value.trim();
+    const company = form.company.value.trim();
+
+    if(!fname){ form.fname.focus(); showToast('Please enter your first name.'); return; }
+    if(!lname){ form.lname.focus(); showToast('Please enter your last name.'); return; }
+    if(!email||!validateEmail(email)){ form.email.focus(); showToast('Please enter a valid work email.'); return; }
+    if(!company){ form.company.focus(); showToast('Please enter your company name.'); return; }
+
+    // Simulate async submission
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+
+    setTimeout(()=>{
+      // Show success state
+      fields.style.display = 'none';
+      if(emailEl) emailEl.textContent = email;
+      success.style.display = 'block';
+      showToast('🎉 Demo request received!');
+    }, 1200);
+  });
+})();
+
+/* ===== ACTIVE NAV HIGHLIGHT ===== */
+(function(){
+  const sections = document.querySelectorAll('section[id], div[id="pillars"]');
+  const links    = document.querySelectorAll('.nlinks a');
+  if(!links.length) return;
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        links.forEach(l=>l.style.color='');
+        const id = e.target.id;
+        const active = document.querySelector('.nlinks a[href="#'+id+'"]');
+        if(active) active.style.color='var(--white)';
+      }
+    });
+  },{threshold:0.35});
+  sections.forEach(s=>obs.observe(s));
+})();
+
+/* ===== SMOOTH SCROLL POLYFILL FOR ANCHOR LINKS ===== */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', function(e){
+    const id = this.getAttribute('href').slice(1);
+    if(!id) return;
+    const target = document.getElementById(id);
+    if(target){
+      e.preventDefault();
+      const offset = 80;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({top, behavior:'smooth'});
+    }
+  });
+});
+</script>
+</body>
+</html>
